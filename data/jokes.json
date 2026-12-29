@@ -1719,6 +1719,14 @@
       "approved": true,
       "send_count": 0,
       "last_sent_date": null
+    },
+    {
+      "id": "wp-216",
+      "category": "General",
+      "text": "Origami man is very weak, but his power is in creasing.",
+      "approved": true,
+      "send_count": 0,
+      "last_sent_date": null
     }
   ]
 }
