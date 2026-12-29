@@ -1,1 +1,23 @@
-env: BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+name: WordPlay Daily Schedule
+
+on:
+  schedule:
+    - cron: "0 14 * * *" # 06:00 AM PST / 07:00 AM PDT; adjust for 7:00 AM America/Los_Angeles
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  schedule-wordplay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run WordPlay scheduler
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          ADMIN_EMAIL: catsoftravels@gmail.com
+        run: python src/schedule_wordplay.py
