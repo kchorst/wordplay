@@ -1,7 +1,15 @@
 {
   "cycle_number": 1,
-  "current_cycle_sent_ids": [],
-  "scheduled_by_date": {},
+  "current_cycle_sent_ids": [
+    "wp-189"
+  ],
+  "scheduled_by_date": {
+    "2026-12-29": {
+      "joke_id": "wp-189",
+      "buttondown_id": "em_7dzkv412ts91hvh5114crjdkhn",
+      "scheduled_for": "2026-12-29T07:00:00-08:00"
+    }
+  },
   "last_low_queue_alert_count": null,
   "status_alert": null
 }
