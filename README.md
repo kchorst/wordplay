@@ -1,19 +1,19 @@
 # WordPlay
 
-A $0-cost daily 7:00 AM Pacific email newsletter delivering jokes and wordplay via GitHub Actions and Buttondown, paired with a static landing page and a local Tkinter desktop admin tool.
+A joke dataset and administration toolkit (`jokes_admin.py` v1.8.6 and `admin_ui.py`) backed by `data/jokes.json` (`235` entries across categories such as *Wordplay*, *Language & Wordplay*, *General Dad Jokes & One-Liners*, *Science, Technology & Medicine*, *Food & Drink*, *Music & Musicians*, and more).
 
-## Architecture
+## Project Structure
 
-- **Newsletter Delivery:** GitHub Actions cron workflow picks the next joke from `data/jokes.json` and sends it through the Buttondown API (`catsoftravels`).
-- **Landing Page:** Static site hosted at `kchorst.github.io/wordplay/` with an auto-advancing preview carousel and Buttondown signup form.
-- **Desktop Admin (`jokes_admin.py`):** Local Tkinter app for adding, editing, filtering, sorting, deduplicating, batch-OCR importing, deleting (with confirmation + quick undo), and pushing changes to Git.
+* `data/jokes.json` — Main JSON dataset containing joke entries (`id`, `category`, `text`, `approved`, `send_count`, and `last_sent_date`).
+* `jokes_admin.py` — Desktop administration utility (`v1.8.6`) for viewing, filtering, adding, editing, deleting, pasting/OCR-ing lines, and managing Git commits/pushes.
+* `admin_ui.py` — UI module for the administration interface.
+* `src/` — Application source files.
 
-## Setup
+## Getting Started
 
-1. Install Python dependencies (`pillow`, `pytesseract`) and install [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) on your machine.
-2. Add your initial jokes in `data/jokes.json`.
-3. Configure repository secrets for Buttondown sending in your GitHub Actions workflow.
-4. Run the desktop admin app:
+1. Ensure `data/jokes.json` is valid JSON and contains no unresolved Git merge conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`).
+2. Run `jokes_admin.py` from the repository root to manage entries or push updates to GitHub.
 
-```bash
-python jokes_admin.py
+## License
+
+This project is licensed under a PolyForm license. See [LICENSE.md](LICENSE.md) for license details.
