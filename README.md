@@ -1,6 +1,6 @@
 # WordPlay
 
-A joke dataset, static subscription page (`index.html`), and Tkinter desktop administration toolkit (`jokes_admin.py` v1.8.9 and `admin_ui.py`) for **Daily WordPlay**, backed by `data/jokes.json` (`241` entries across categories such as *Wordplay*, *Language & Wordplay*, *General Dad Jokes & One-Liners*, *Science, Technology & Medicine*, *Food & Drink*, *Music & Musicians*, and more).
+A joke dataset, static subscription page (`index.html`), and Tkinter desktop administration toolkit (`jokes_admin.py` v1.8.9 and `admin_ui.py`) for **Daily WordPlay**, backed by `data/jokes.json` (`242` entries across categories such as *Wordplay*, *Language & Wordplay*, *General Dad Jokes & One-Liners*, *Science, Technology & Medicine*, *Food & Drink*, *Music & Musicians*, and more).
 
 ## How It Works
 
