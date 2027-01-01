@@ -4,6 +4,21 @@ on:
   schedule:
     - cron: '0 15 * * *'
   workflow_dispatch:
+    inputs:
+      live:
+        description: Schedule a real newsletter (false runs tests only)
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - '.github/workflows/buttondown.yaml'
+      - 'data/jokes.json'
+
+concurrency:
+  group: wordplay-scheduler
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -13,22 +28,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: pip install requests
+      - name: Regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Dry run (no email or data changes)
+        env:
+          WORDPLAY_TEST_MODE: '1'
+        run: python src/schedule_wordplay.py
 
       - name: Run WordPlay scheduler
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.live)
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
         run: python src/schedule_wordplay.py
 
       - name: Commit and push updated data
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.live)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
