@@ -208,14 +208,6 @@
     "last_sent_date": null
   },
   {
-    "id": "wp-027",
-    "category": "Language & Wordplay",
-    "text": "I got an email on how to read maps backwards. It was spam.",
-    "approved": true,
-    "send_count": 0,
-    "last_sent_date": null
-  },
-  {
     "id": "wp-028",
     "category": "Language & Wordplay",
     "text": "My wife tried to beat me at Scrabble, but I wooden letter.",
@@ -1872,22 +1864,6 @@
     "last_sent_date": null
   },
   {
-    "text": "accidentally drank a bottle of invisible ink last night. I'm in the hospital now, waiting to be seen.",
-    "category": "Wordplay",
-    "id": "wp-235",
-    "approved": false,
-    "send_count": 0,
-    "last_sent_date": null
-  },
-  {
-    "text": "I didn't think orthopedic shoes would help, but! stand corr ected.",
-    "category": "Wordplay",
-    "id": "wp-236",
-    "approved": false,
-    "send_count": 0,
-    "last_sent_date": null
-  },
-  {
     "text": "What word starts with E and ends with E but only has one letter in it? Envelope.",
     "category": "Wordplay",
     "id": "wp-237",
@@ -1932,6 +1908,22 @@
     "category": "Wordplay",
     "id": "wp-242",
     "approved": false,
+    "send_count": 0,
+    "last_sent_date": null
+  },
+  {
+    "id": "wp-7d50102be8de4427ab5ea7e3004b256a",
+    "text": "I accidentally drank a bottle of invisible ink last night. I'm in the hospital now, waiting to be seen.",
+    "category": "Wordplay",
+    "approved": true,
+    "send_count": 0,
+    "last_sent_date": null
+  },
+  {
+    "id": "wp-32b66dfcf6534bd297df8ae71801abe9",
+    "text": "I didn't think orthopedic shoes would help, but I stand corrected.",
+    "category": "Wordplay",
+    "approved": true,
     "send_count": 0,
     "last_sent_date": null
   }
