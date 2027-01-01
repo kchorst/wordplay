@@ -2,7 +2,7 @@ name: WordPlay Daily Schedule
 
 on:
   schedule:
-    - cron: '0 15 * * *'
+    - cron: '17 11 * * *'
   workflow_dispatch:
     inputs:
       live:
@@ -12,6 +12,8 @@ on:
   push:
     paths:
       - 'src/**'
+      - 'jokes_admin.py'
+      - 'admin_ui.py'
       - 'tests/**'
       - '.github/workflows/buttondown.yaml'
       - 'data/jokes.json'
