@@ -1,11 +1,11 @@
 # WordPlay
 
-A joke dataset, static subscription page (`index.html`), and Tkinter desktop administration toolkit (`jokes_admin.py` v1.8.7 and `admin_ui.py`) for **Daily WordPlay**, backed by `data/jokes.json` (`242` entries across categories such as *Wordplay*, *Language & Wordplay*, *General Dad Jokes & One-Liners*, *Science, Technology & Medicine*, *Food & Drink*, *Music & Musicians*, and more).
+A joke dataset, static subscription page (`index.html`), and Tkinter desktop administration toolkit (`jokes_admin.py` v1.8.8 and `admin_ui.py`) for **Daily WordPlay**, backed by `data/jokes.json` (`242` entries across categories such as *Wordplay*, *Language & Wordplay*, *General Dad Jokes & One-Liners*, *Science, Technology & Medicine*, *Food & Drink*, *Music & Musicians*, and more).
 
 ## How It Works
 
 * **Dataset Loading & Safety Checks (`data/jokes.json`):** On startup, `jokes_admin.py` loads `data/jokes.json` from the repository root and checks for empty files, syntax errors, and unresolved Git merge conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) before rendering entries.
-* **Browsing, Filtering & Editing:** The main window displays jokes in a sortable table (`#`, `Category`, `Joke`) with live text filtering, inline editing of joke text and category (with duplicate checking), adding/deleting entries, and a single-step **Undo** for deletions.
+* **Browsing, Filtering & Editing:** The main window displays jokes in a sortable table (`#`, `Category`, `Joke`) with live text filtering, inline editing of joke text and category using Save Edit (preserves scheduling metadata and saves locally; Git Push publishes changes), adding/deleting entries, and a single-step **Undo** for deletions.
 * **Bulk Import (`Paste Lines` & `OCR Upload`):**
   * **Paste Lines** opens a review dialog where you can paste multi-line text into rows.
   * **OCR Upload** extracts text lines from image files using `pillow` and `pytesseract` (requiring Tesseract OCR installed on the system).
@@ -18,7 +18,7 @@ A joke dataset, static subscription page (`index.html`), and Tkinter desktop adm
 
 * `index.html` — Public subscription landing page with the Buttondown email signup form and rotating example jokes.
 * `data/jokes.json` — Main JSON dataset containing joke entries (`id`, `category`, `text`, `approved`, `send_count`, and `last_sent_date`).
-* `jokes_admin.py` — Desktop administration utility (`v1.8.7`) implementing the Tkinter UI, bulk/OCR review dialog, and Git push workflow.
+* `jokes_admin.py` — Desktop administration utility (`v1.8.8`) implementing the Tkinter UI, bulk/OCR review dialog, and Git push workflow.
 * `admin_ui.py` — UI module for the administration interface.
 * `src/` — Application source files.
 
