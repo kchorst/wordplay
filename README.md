@@ -29,6 +29,10 @@ A joke dataset, static subscription page (`index.html`), and Tkinter desktop adm
 3. Optionally install `pillow` and `pytesseract` (along with Tesseract OCR) if you want image OCR import.
 4. Run `jokes_admin.py` from the repository root to edit entries and push changes to GitHub Pages.
 
+## Daily scheduler maintenance (2026-12-31)
+
+The scheduler accepts both a top-level joke array and a legacy object containing a `jokes` array, validates records and preserves the original format. Run `python -m unittest discover -s tests -v` and `WORDPLAY_TEST_MODE=1 python src/schedule_wordplay.py` for offline verification. Push-triggered and default manual workflows do not send email. Scheduled runs and explicitly live manual runs require the Buttondown secret. If email creation is not confirmed or a subsequent Git push fails, reconcile the Buttondown schedule before retrying; do not rerun an old failed workflow blindly. GitHub Actions use Node.js 24-compatible checkout and Python setup actions.
+
 ## License
 
 This project is licensed under a PolyForm license. See [LICENSE.md](LICENSE.md) for license details.
