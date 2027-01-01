@@ -1,6 +1,6 @@
 # WordPlay
 
-A joke dataset, static subscription page (`index.html`), and Tkinter desktop administration toolkit (`jokes_admin.py` v1.8.6 and `admin_ui.py`) for **Daily WordPlay**, backed by `data/jokes.json` (`235` entries across categories such as *Wordplay*, *Language & Wordplay*, *General Dad Jokes & One-Liners*, *Science, Technology & Medicine*, *Food & Drink*, *Music & Musicians*, and more).
+A joke dataset, static subscription page (`index.html`), and Tkinter desktop administration toolkit (`jokes_admin.py` v1.8.7 and `admin_ui.py`) for **Daily WordPlay**, backed by `data/jokes.json` (`242` entries across categories such as *Wordplay*, *Language & Wordplay*, *General Dad Jokes & One-Liners*, *Science, Technology & Medicine*, *Food & Drink*, *Music & Musicians*, and more).
 
 ## How It Works
 
@@ -18,7 +18,7 @@ A joke dataset, static subscription page (`index.html`), and Tkinter desktop adm
 
 * `index.html` — Public subscription landing page with the Buttondown email signup form and rotating example jokes.
 * `data/jokes.json` — Main JSON dataset containing joke entries (`id`, `category`, `text`, `approved`, `send_count`, and `last_sent_date`).
-* `jokes_admin.py` — Desktop administration utility (`v1.8.6`) implementing the Tkinter UI, bulk/OCR review dialog, and Git push workflow.
+* `jokes_admin.py` — Desktop administration utility (`v1.8.7`) implementing the Tkinter UI, bulk/OCR review dialog, and Git push workflow.
 * `admin_ui.py` — UI module for the administration interface.
 * `src/` — Application source files.
 
@@ -31,7 +31,7 @@ A joke dataset, static subscription page (`index.html`), and Tkinter desktop adm
 
 ## Daily scheduler maintenance (2026-12-31)
 
-The scheduler accepts both a top-level joke array and a legacy object containing a `jokes` array, validates records and preserves the original format. Run `python -m unittest discover -s tests -v` and `WORDPLAY_TEST_MODE=1 python src/schedule_wordplay.py` for offline verification. Push-triggered and default manual workflows do not send email. Scheduled runs and explicitly live manual runs require the Buttondown secret. If email creation is not confirmed or a subsequent Git push fails, reconcile the Buttondown schedule before retrying; do not rerun an old failed workflow blindly. GitHub Actions use Node.js 24-compatible checkout and Python setup actions.
+Eight incomplete legacy imports were assigned IDs and held as unapproved pending review. New desktop imports receive complete scheduling metadata. The scheduler accepts both a top-level joke array and a legacy object containing a `jokes` array, validates records and preserves the original format. Run `python -m unittest discover -s tests -v` and `WORDPLAY_TEST_MODE=1 python src/schedule_wordplay.py` for offline verification. Push-triggered and default manual workflows do not send email. Scheduled runs and explicitly live manual runs require the Buttondown secret. If email creation is not confirmed or a subsequent Git push fails, reconcile the Buttondown schedule before retrying; do not rerun an old failed workflow blindly. GitHub Actions use Node.js 24-compatible checkout and Python setup actions.
 
 ## License
 
