@@ -12,7 +12,7 @@ try:
 except ImportError:
     OCR_AVAILABLE = False
 
-APP_VERSION = "v1.8.6"
+APP_VERSION = "v1.8.7"
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join("data", "jokes.json")
 DATA_GIT_PATH = "data/jokes.json"
@@ -23,6 +23,12 @@ BG_ACCENT = "#334155"
 FG_TEXT = "#e2e8f0"
 FG_MUTED = "#94a3b8"
 FG_LINK = "#93c5fd"
+
+
+def new_joke(jokes, text, category):
+    import uuid
+    return {"id": "wp-" + uuid.uuid4().hex, "text": text, "category": category,
+            "approved": True, "send_count": 0, "last_sent_date": None}
 
 
 def _normalize_jokes(data):
@@ -415,7 +421,7 @@ class JokesAdminApp(tk.Tk):
         if self.is_duplicate(text):
             messagebox.showwarning("Duplicate", "That joke already exists.")
             return
-        self.jokes.append({"text": text, "category": cat})
+        self.jokes.append(new_joke(self.jokes, text, cat))
         save_jokes(self.jokes)
         self.load_warning = None
         self.joke_entry.delete(0, tk.END)
@@ -496,7 +502,7 @@ class JokesAdminApp(tk.Tk):
             if self.is_duplicate(text):
                 skipped += 1
                 continue
-            self.jokes.append({"text": text, "category": category})
+            self.jokes.append(new_joke(self.jokes, text, category))
             added += 1
         if added:
             save_jokes(self.jokes)
