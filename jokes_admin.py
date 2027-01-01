@@ -12,7 +12,7 @@ try:
 except ImportError:
     OCR_AVAILABLE = False
 
-APP_VERSION = "v1.8.8"
+APP_VERSION = "v1.8.9"
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join("data", "jokes.json")
 DATA_GIT_PATH = "data/jokes.json"
@@ -78,6 +78,8 @@ def load_jokes():
 
 
 def save_jokes(jokes, full_path=None):
+    from src.schedule_wordplay import extract_jokes
+    extract_jokes(jokes)
     if full_path is None:
         full_path = os.path.join(REPO_DIR, DATA_PATH)
     parent = os.path.dirname(full_path)
@@ -577,15 +579,14 @@ class JokesAdminApp(tk.Tk):
         return f"Git {stage} failed:\n\n{detail}"
 
     def git_push(self):
-        if self.load_warning and not self.jokes:
-            if not messagebox.askyesno(
-                "Confirm Empty Push",
-                f"{self.load_warning}\n\nPush an empty list ([]) to GitHub anyway?",
-            ):
-                self.set_status("Git push cancelled (empty list)")
-                return
-
-        save_jokes(self.jokes)
+        if self.load_warning or not self.jokes:
+            messagebox.showerror("Cannot publish", "Restore a valid nonempty database before pushing.")
+            return
+        try:
+            save_jokes(self.jokes)
+        except (ValueError, OSError) as exc:
+            messagebox.showerror("Cannot publish", str(exc))
+            return
         env = os.environ.copy()
         env["GIT_TERMINAL_PROMPT"] = "0"
         env["GIT_EDITOR"] = "true"
