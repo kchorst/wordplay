@@ -1867,7 +1867,7 @@
     "text": "What word starts with E and ends with E but only has one letter in it? Envelope.",
     "category": "Wordplay",
     "id": "wp-237",
-    "approved": false,
+    "approved": true,
     "send_count": 0,
     "last_sent_date": null
   },
@@ -1875,7 +1875,7 @@
     "text": "What is the best time? Six-thirty, hands down.",
     "category": "Wordplay",
     "id": "wp-238",
-    "approved": false,
+    "approved": true,
     "send_count": 0,
     "last_sent_date": null
   },
@@ -1883,7 +1883,7 @@
     "text": "I have a disease where I can’t stop telling airport jokes. My doctor says it’s terminal.",
     "category": "Wordplay",
     "id": "wp-239",
-    "approved": false,
+    "approved": true,
     "send_count": 0,
     "last_sent_date": null
   },
@@ -1891,7 +1891,7 @@
     "text": "I got an email the other day telling me how to read maps backwards. Turns out it was spam.",
     "category": "Wordplay",
     "id": "wp-240",
-    "approved": false,
+    "approved": true,
     "send_count": 0,
     "last_sent_date": null
   },
@@ -1899,7 +1899,7 @@
     "text": "Shout out to folks who don't know what the opposite of in is.",
     "category": "Wordplay",
     "id": "wp-241",
-    "approved": false,
+    "approved": true,
     "send_count": 0,
     "last_sent_date": null
   },
@@ -1907,12 +1907,12 @@
     "text": "I have a fear of speedbumps, but I am slowly getting over it.",
     "category": "Wordplay",
     "id": "wp-242",
-    "approved": false,
+    "approved": true,
     "send_count": 0,
     "last_sent_date": null
   },
   {
-    "id": "wp-7d50102be8de4427ab5ea7e3004b256a",
+    "id": "wp-235",
     "text": "I accidentally drank a bottle of invisible ink last night. I'm in the hospital now, waiting to be seen.",
     "category": "Wordplay",
     "approved": true,
@@ -1920,7 +1920,7 @@
     "last_sent_date": null
   },
   {
-    "id": "wp-32b66dfcf6534bd297df8ae71801abe9",
+    "id": "wp-236",
     "text": "I didn't think orthopedic shoes would help, but I stand corrected.",
     "category": "Wordplay",
     "approved": true,
