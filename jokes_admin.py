@@ -12,7 +12,7 @@ try:
 except ImportError:
     OCR_AVAILABLE = False
 
-APP_VERSION = "v1.8.7"
+APP_VERSION = "v1.8.8"
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join("data", "jokes.json")
 DATA_GIT_PATH = "data/jokes.json"
@@ -327,7 +327,7 @@ class JokesAdminApp(tk.Tk):
         tk.Entry(top, textvariable=self.filter_var, width=24, bg=BG_PANEL, fg=FG_TEXT, insertbackground=FG_TEXT, relief="flat").pack(side="left", padx=(6, 10), ipady=3)
 
         tk.Button(top, text="Add Joke", command=self.add_joke, bg="#2563eb", fg="white", relief="flat", padx=10, pady=4).pack(side="left", padx=2)
-        tk.Button(top, text="Edit Selected", command=self.edit_joke, bg=BG_ACCENT, fg=FG_TEXT, relief="flat", padx=10, pady=4).pack(side="left", padx=2)
+        tk.Button(top, text="Save Edit", command=self.edit_joke, bg=BG_ACCENT, fg=FG_TEXT, relief="flat", padx=10, pady=4).pack(side="left", padx=2)
         tk.Button(top, text="Delete", command=self.delete_joke, bg=BG_ACCENT, fg="#f87171", relief="flat", padx=10, pady=4).pack(side="left", padx=2)
         self.undo_btn = tk.Button(top, text="Undo Delete", command=self.undo_delete, bg=BG_ACCENT, fg=FG_LINK, relief="flat", padx=10, pady=4, state="disabled")
         self.undo_btn.pack(side="left", padx=2)
@@ -442,11 +442,11 @@ class JokesAdminApp(tk.Tk):
         if self.is_duplicate(text, ignore_index=idx):
             messagebox.showwarning("Duplicate", "Another joke already has that text.")
             return
-        self.jokes[idx] = {"text": text, "category": cat}
+        self.jokes[idx].update({"text": text, "category": cat})
         save_jokes(self.jokes)
         self.load_warning = None
         self.refresh_table()
-        self.set_status(f"Updated #{idx + 1}")
+        self.set_status(f"Saved edit locally for #{idx + 1} — use Git Push to publish")
 
     def delete_joke(self):
         sel = self.tree.selection()
