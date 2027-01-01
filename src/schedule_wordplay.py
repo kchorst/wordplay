@@ -7,7 +7,6 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-TZ_PACIFIC = ZoneInfo("America/Los_Angeles")
 BUTTONDOWN_URL = "https://api.buttondown.email/v1/emails"
 LOW_QUEUE_THRESHOLD = 7
 
@@ -43,7 +42,7 @@ def extract_jokes(document):
 
 
 def next_7am_pacific(now_utc: dt.datetime) -> dt.datetime:
-    now_pac = now_utc.astimezone(TZ_PACIFIC)
+    now_pac = now_utc.astimezone(ZoneInfo("America/Los_Angeles"))
     target = now_pac.replace(hour=7, minute=0, second=0, microsecond=0)
     if target <= now_pac:
         target += dt.timedelta(days=1)
