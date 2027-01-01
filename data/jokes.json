@@ -468,8 +468,8 @@
     "category": "Riddles & Trick Questions",
     "text": "What gets wet while drying? A towel.",
     "approved": true,
-    "send_count": 0,
-    "last_sent_date": null
+    "send_count": 1,
+    "last_sent_date": "2027-01-02"
   },
   {
     "id": "wp-061",
@@ -1880,7 +1880,7 @@
     "last_sent_date": null
   },
   {
-    "text": "I have a disease where I can’t stop telling airport jokes. My doctor says it’s terminal.",
+    "text": "I have a disease where I can\u2019t stop telling airport jokes. My doctor says it\u2019s terminal.",
     "category": "Wordplay",
     "id": "wp-239",
     "approved": true,
