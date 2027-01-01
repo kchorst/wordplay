@@ -36,6 +36,25 @@ class SchedulerTests(unittest.TestCase):
                 s.schedule_buttondown("test", "test", "test", dt.datetime.now(dt.timezone.utc), False)
             network.assert_called_once()
 
+    def test_schedule_winter_and_summer(self):
+        for month in (1, 7):
+            now = dt.datetime(2027, month, 1, 11, 17, tzinfo=dt.timezone.utc)
+            target = s.next_7am_pacific(now)
+            self.assertEqual(target.day, 1)
+            self.assertEqual(target.hour, 7)
+            self.assertGreater(target, now)
+
+    def test_admin_metadata(self):
+        import ast
+        from pathlib import Path
+        tree = ast.parse(Path("jokes_admin.py").read_text(encoding="utf-8"))
+        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "new_joke")
+        ns = {}
+        exec(compile(ast.Module(body=[fn], type_ignores=[]), "<admin>", "exec"), ns)
+        records = [ns["new_joke"]([], "test", "General") for _ in range(2)]
+        s.extract_jokes(records)
+        self.assertNotEqual(records[0]["id"], records[1]["id"])
+
     def test_real_dataset(self):
         from pathlib import Path
         doc = json.loads(Path("data/jokes.json").read_text(encoding="utf-8"))
